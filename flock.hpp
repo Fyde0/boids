@@ -148,6 +148,12 @@ public:
 
   void toggleWrap() { wrap = !wrap; }
 
+  void setProtectedRange(float pRange) { protectedRange = pRange; }
+  void setVisualRange(float vRange) { visualRange = vRange; }
+  void setCenteringFactor(float cFactor) { centeringFactor = cFactor; }
+  void setAvoidFactor(float aFactor) { avoidFactor = aFactor; }
+  void setMatchingFactor(float mFactor) { matchingFactor = mFactor; }
+
 private:
   std::vector<Boid> boids;
   int width, height;
@@ -156,10 +162,10 @@ private:
 
   // parameters
   float turnFactor = 0.2;
-  float visualRange = 50.0;
+  float visualRange = 65.0;
   float protectedRange = 25.0;
   float centeringFactor = 0.0005;
-  float avoidFactor = 0.05;
+  float avoidFactor = 0.005;
   float matchingFactor = 0.05;
   float maxSpeed = 3.0;
   float minSpeed = 2.0;

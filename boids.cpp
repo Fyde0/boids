@@ -1,10 +1,14 @@
 #include "flock.hpp"
+#include "slider.hpp"
 #include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Color.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
+#include <SFML/Window/Mouse.hpp>
 
-#define BOIDS 100
+#define BOIDS 200
 #define BOID_RADIUS 6
+
 #define DEFAULT_WINDOW_WIDTH 1280
 #define DEFAULT_WINDOW_HEIGHT 720
 #define FPS_LIMIT 60
@@ -31,6 +35,21 @@ int main() {
   shape.setScale({1.f, 2.f});
   shape.setOrigin({BOID_RADIUS, BOID_RADIUS});
 
+  // sliders
+  float slidersPos = 100.f;
+  float slidersDist = 85.f;
+  Slider protectedRangeSlider(50.f, slidersPos, 0.f, 100.f, 25,
+                              "Protected range: ");
+  Slider visualRangeSlider(50.f, slidersPos + slidersDist * 1, 0.f, 200.f, 65,
+                           "Visual range: ");
+  Slider centeringFactorSlider(50.f, slidersPos + slidersDist * 2, 1.f, 10000.f,
+                               5, "Centering factor: ");
+  Slider avoidFactorSlider(50.f, slidersPos + slidersDist * 3, 1.f, 100.f, 1,
+                           "Avoid factor: ");
+  Slider matchingFactorSlider(50.f, slidersPos + slidersDist * 4, 1.f, 100.f, 1,
+                              "Matching factor: ");
+
+  // for fast forward
   int loops = 1;
 
   while (window.isOpen()) {
@@ -70,7 +89,19 @@ int main() {
         flock.toggleWrap();
         sf::sleep(sf::milliseconds(200));
       }
+
+      protectedRangeSlider.handleEvent(window);
+      visualRangeSlider.handleEvent(window);
+      centeringFactorSlider.handleEvent(window);
+      avoidFactorSlider.handleEvent(window);
+      matchingFactorSlider.handleEvent(window);
     }
+
+    flock.setProtectedRange(protectedRangeSlider.getSliderValue());
+    flock.setVisualRange(visualRangeSlider.getSliderValue());
+    flock.setCenteringFactor(centeringFactorSlider.getSliderValue() / 10000.f);
+    flock.setAvoidFactor(avoidFactorSlider.getSliderValue() / 100.f);
+    flock.setMatchingFactor(matchingFactorSlider.getSliderValue() / 100.f);
 
     // calculate new positions and speeds
     for (int i = 0; i < loops; ++i) {
@@ -87,6 +118,13 @@ int main() {
       shape.setPosition(sf::Vector2f(boid.x, boid.y));
       window.draw(shape);
     }
+
+    protectedRangeSlider.draw(window);
+    visualRangeSlider.draw(window);
+    centeringFactorSlider.draw(window);
+    avoidFactorSlider.draw(window);
+    matchingFactorSlider.draw(window);
+
     window.display();
   }
 }
